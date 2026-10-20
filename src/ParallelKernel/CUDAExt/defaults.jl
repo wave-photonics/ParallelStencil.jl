@@ -9,6 +9,13 @@ function get_cuda_compute_capability end
 function shmem_optin_cuda! end
 
 
+# kernel_language.jl
+
+memcpy_async_cuda!(arg...)        = @NotLoadedError(ERRMSG_CUDAEXT_NOT_LOADED)
+memcpy_async_commit_cuda(arg...)  = @NotLoadedError(ERRMSG_CUDAEXT_NOT_LOADED)
+memcpy_async_wait_cuda(arg...)    = @NotLoadedError(ERRMSG_CUDAEXT_NOT_LOADED)
+
+
 # select_hardware.jl
 
 handle_kernelabstractions_cuda(arg...)  = @NotLoadedError(ERRMSG_CUDAEXT_NOT_LOADED)
